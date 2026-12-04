@@ -89,3 +89,24 @@ async function editProduct(id, OldPrice, OldQuantity) {
     }
     loadMyProducts();
 }
+
+async function loadSellerOrders() {
+    const response = await fetch("/api/seller/orders");
+    const data = await response.json();
+    const list = document.getElementById("seller-orders");
+    list.textContent = "";
+    if (!response.ok) return;
+    if (data.length === 0) {
+        list.textContent = "Пока никто ничего не заказал";
+        return;
+    }
+    for (const o of data) {
+        const li = document.createElement("li");
+        li.textContent = "Заказ №" + o.order_id + " (" + o.date.slice(0, 10) + "): "
+        + o.buyer + " купил " +  o.name + " - " + o.quantity + " " 
+        + units[o.unit] + " x " + o.price + " тг";
+        list.appendChild(li);
+    }
+}
+
+loadSellerOrders();

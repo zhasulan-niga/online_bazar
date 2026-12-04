@@ -109,7 +109,28 @@ def api_seller_orders(token: str = Cookie(None)):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        SELECT orders.id, orders.created_at, user.username,
-                products.name, order_items.quantity, products.unit
-""")
+        SELECT orders.id, orders.created_at, users.username,
+                products.name, order_items.quantity, products.unit, order_items.price
+        FROM order_items
+        JOIN orders ON orders.id = order_items.order_id
+        JOIN products ON products.id = order_items.product_id
+        JOIN users ON users.id = orders.buyer_id
+        WHERE products.seller_id = %s
+        ORDER BY orders.created_at DESC
+    """, (user[0],))
+    rows = cur.fetchall()
+    conn.close()
+    result = []
+    for row in rows:
+        result.append({
+            "order_id": row[0],
+            "date": row[1],
+            "buyer": row[2],
+            "name": row[3],
+            "quantity": row[4],
+            "unit": row[5],
+            "price": float(row[6])
+        })
+    return result
+
 
