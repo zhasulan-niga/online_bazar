@@ -1,0 +1,10 @@
+seller_username,name,category,price,quantity,unit
+fermer1,Огурцы,vegetables,1200,100,kg
+fermer1,Баклажаны,vegetables,500,50,kg
+fermer1,Кабачки,vegetables,800,50,kg
+fermer2,Бананы,fruits,1000,80,kg
+fermer2,Груша,fruits,1500,50,kg
+fermer2,Мандарины,fruits,1500,80,kg
+fermer3,Укроп,greens,1500,10,kg
+fermer3,Кинза,greens,200,30,packs
+fermer3,Лук Парей,greens,500,20,units

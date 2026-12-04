@@ -1,0 +1,91 @@
+const units = {kg: "кг", units:"шт", packs:"уп"};
+
+async function loadMyProducts() {
+    const response = await fetch("/api/seller/products");
+    const data = await response.json();
+    const list = document.getElementById("my-products");
+    const message = document.getElementById("message");
+    list.textContent = "";
+    message.textContent = "";
+    if(!response.ok) {
+        alert(data.detail);
+        location.href = "/static/products.html";
+        return;
+    } else if(data.length === 0 ) {
+        message.textContent = "У вас нет товара"; return;
+    }
+    for (const p of data) {
+        const li = document.createElement("li");
+        li.textContent = p.name + " - " + p.price + " тг/" + units[p.unit] + " осталось " + p.quantity + " " + units[p.unit];
+
+        const btn = document.createElement("button");
+        btn.textContent = "Удалить";
+        btn.onclick = function () { deleteProduct(p.id)};
+        li.appendChild(btn);
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Изменить";
+        editBtn.onclick = function() { editProduct(p.id, p.price, p.quantity); };
+        li.appendChild(editBtn);
+
+        list.appendChild(li);
+    }
+}
+
+loadMyProducts();
+
+async function addProduct() {
+    const name = document.getElementById("name").value;
+    const price = Number(document.getElementById("price").value);
+    const quantity = Number(document.getElementById("quantity").value);
+    const category = document.getElementById("category").value;
+    const unit = document.getElementById("unit").value;
+
+    const response = await fetch("/api/seller/add", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name: name, price: price, quantity: quantity, category: category, unit: unit})
+    });
+
+    const data = await response.json()
+    
+    if (response.ok) {
+        alert(data.message);
+        loadMyProducts();       
+    } else {
+        alert(data.detail);
+    }
+}
+
+document.getElementById("add-btn").onclick = addProduct;
+
+async function deleteProduct(id) {
+    const response = await fetch("/api/seller/products/" + id, {
+        method: "DELETE"
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        alert(data.detail);
+        return;
+    }
+    loadMyProducts();
+}
+
+async function editProduct(id, OldPrice, OldQuantity) {
+    const price = prompt("Новая цена: ", OldPrice);
+    if (price == null) return;
+    const quantity = prompt("Новое количество: ", OldQuantity);
+    if (quantity == null) return;
+
+    const response = await fetch("/api/seller/products/" + id, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({price: Number(price), quantity: Number(quantity)})
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        alert(data.detail);
+        return;
+    }
+    loadMyProducts();
+}

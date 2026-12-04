@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Кабинет продавца</title>
+    </head>
+    <body>
+        <a href="/static/products.html">Витрина</a>
+        <button onclick="logout()">Выйти</button>
+
+        <h1>Кабинет продавца</h1>
+        <h2>Мои товары</h2>
+        <ul id="my-products"></ul>
+        <p id="message"></p>
+
+        <h2>Добавить товары</h2>
+        <input id="name" placeholder="Название"><br>
+        <input id="price" type="number" placeholder="Цена"><br>
+        <input id="quantity" type="number" placeholder="Количество"><br>
+        <select id="category">
+            <option value="vegetables">Овощи</option>
+            <option value="fruits">Фрукты</option>
+            <option value="greens">Зелень</option>
+            <option value="berries">Ягоды</option>
+            <option value="exotics">Экзотика</option>
+        </select><br>
+        <select id="unit">
+            <option value="kg">кг</option>
+            <option value="units">шт</option>
+            <option value="packs">уп</option>
+        </select><br>
+        <button id="add-btn">Добавить</button>
+
+        <script src="/static/common.js"></script>
+        <script src="/static/seller.js"></script>
+    </body>
+</html>
