@@ -13,7 +13,7 @@ async function loadOrders() {
     }
     for (const o of data) {
         const li = document.createElement("li");
-        li.textContent = "Заказ №" + o.id + "от" + o.date.slice(0, 10)
+        li.textContent = "Заказ №" + o.id + " от " + o.date.slice(0, 10)
         + " - " + o.total + " тг, статус: " + o.status;
         list.appendChild(li);
     }
