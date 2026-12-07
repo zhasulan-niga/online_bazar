@@ -16,7 +16,7 @@ def get_current_user(token):
         SELECT users.id, users.username, users.role
         FROM sessions
         JOIN users ON users.id = sessions.user_id
-        WHERE sessions.token = %s
+        WHERE sessions.token = %s AND sessions.expires_at > NOW()
     """, (token,))
     row = cur.fetchone()
     conn.close()
@@ -37,19 +37,21 @@ class LoginIn(BaseModel):
 def api_login(data: LoginIn, response: Response):
     conn = get_connection()
     cur = conn.cursor()
-    cur.execute("SELECT id, password, role FROM users WHERE username = %s",
-            (data.username,),
-    )
+    cur.execute("""SELECT id, password, role 
+                FROM users 
+                WHERE username = %s""",
+            (data.username,),)
     row = cur.fetchone()
     if row == None or row[1] != hash_password(data.password):
         conn.close() 
         raise HTTPException(status_code=401, detail="Неверный логин или пароль")    
     token = secrets.token_hex(32)
-    cur.execute("INSERT INTO sessions (token, user_id) VALUES (%s, %s)", 
-                    (token, row[0]))
+    cur.execute("""INSERT INTO sessions (token, user_id, expires_at) 
+    VALUES (%s, %s, NOW() + INTERVAL '1 hour'
+    )""", (token, row[0]))
     conn.commit()
     conn.close()
-    response.set_cookie("token", token)
+    response.set_cookie("token", token, max_age=3600)
     return {"message": "Вы вошли", "role": row[2]}
 
 class RegisterIn(BaseModel):
@@ -62,7 +64,7 @@ class RegisterIn(BaseModel):
 @router.post("/api/register")
 def api_register(data: RegisterIn):
     if data.role not in ("buyer", "seller"):
-        return HTTPException(status=400, detail="Неверная роль")
+        raise HTTPException(status_code=400, detail="Неверная роль")
     conn = get_connection()
     cur = conn.cursor()
     try:

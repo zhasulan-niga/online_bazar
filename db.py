@@ -4,8 +4,8 @@ import hashlib
 def get_connection():
     return psycopg2.connect(
             dbname="Online Bazar",
-            user="postgres",
-            password="hadisha2024",
+            user="bazar_app",
+            password="bazar123",
             host="localhost",
             port=5432,
         )
