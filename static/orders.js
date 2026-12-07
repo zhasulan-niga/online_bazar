@@ -20,3 +20,26 @@ async function loadOrders() {
 }
 
 loadOrders();
+
+async function loadMyOffers() {
+    const response = await fetch("/api/offers/my");
+    const data = await response.json();
+
+    const list = document.getElementById("my-offers");
+    list.textContent = "";
+    
+    if (!response.ok) {
+        list.textContent = data.detail;
+        return;
+    }
+    
+    for (const o of data) {
+        const li = document.createElement("li");
+        li.textContent = o.name + ": " + o.offer_price + " тг вместо " 
+        + o.old_price + " тг - " + o.status;
+        list.appendChild(li);
+
+    }
+}
+
+loadMyOffers();

@@ -21,3 +21,4 @@ async function register() {
 }
 
 document.getElementById("register-btn").onclick = register;
+

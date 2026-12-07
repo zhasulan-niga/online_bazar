@@ -11,6 +11,10 @@ async function loadProducts() {
         button.textContent = "В корзину";
         button.onclick = function() { addToCart(p.id); };
         li.appendChild(button);
+        const offerBtn = document.createElement("button");
+        offerBtn.textContent = "Предложить цену";
+        offerBtn.onclick = function () { makeOffer(p.id, p.price); };
+        li.appendChild(offerBtn);
         list.appendChild(li);
     }
 }
@@ -32,3 +36,20 @@ async function addToCart(productId) {
 }
 
 loadProducts();
+
+async function makeOffer(productId, oldPrice) {
+    const price = prompt("Ваша цена (сейчас " + oldPrice + " тг):");
+    if (price === null) return;
+
+    const response = await fetch("/api/offers", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({product_id: productId, price: Number(price)})
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        alert(data.detail);
+        return;
+    } 
+    alert(data.message);
+}

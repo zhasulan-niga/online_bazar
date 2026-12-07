@@ -110,3 +110,47 @@ async function loadSellerOrders() {
 }
 
 loadSellerOrders();
+
+async function loadOffers() {
+    const response = await fetch("/api/seller/offers");
+    const data = await response.json();
+    const list = document.getElementById("offers");
+    list.textContent = "";
+    if (!response.ok) return;
+    if (data.length === 0) {
+        list.textContent = "Предложений пока нет";
+        return;
+    }
+    for (const o of data) {
+        const li = document.createElement("li");
+        li.textContent = o.buyer + " предлагает за " + o.name + ": " 
+        + o.offer_price + " тг вместо " + o.old_price + " тг - "
+        + o.status;
+        if (o.status === "pending") {
+            const yes = document.createElement("button");
+            yes.textContent = "Принять";
+            yes.onclick = function () { answerOffer(o.id, "accepted"); };
+            li.appendChild(yes);
+            const no = document.createElement("button");
+            no.textContent = "Отклонить";
+            no.onclick = function () { answerOffer(o.id, "rejected")};
+            li.appendChild(no);
+        }
+        list.appendChild(li);
+    }   
+}
+
+async function answerOffer(id, status) {
+    const response = await fetch("/api/seller/offers/" + id, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({status: status})
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        alert(data.detail);
+        return;
+    }
+    loadOffers();
+}
+loadOffers();

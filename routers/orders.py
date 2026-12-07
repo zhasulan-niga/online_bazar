@@ -16,11 +16,16 @@ def api_make_order(token: str = Cookie(None)):
         cur = conn.cursor()
         cur.execute("""
                 SELECT cart_items.product_id, cart_items.quantity,
-                products.price, products.quantity, products.name
+                COALESCE((SELECT MIN (offers.price)
+                    FROM offers
+                    WHERE offers.product_id = products.id
+                        AND offers.buyer_id = %s
+                        AND offers.status = 'accepted'), products.price
+                ), products.quantity, products.name
                 FROM cart_items
                 JOIN products ON products.id = cart_items.product_id
                 WHERE cart_items.user_id = %s
-            """, (user[0],))
+            """, (user[0], user[0]))
         rows = cur.fetchall()
     if not rows:
             conn.close()
@@ -40,6 +45,8 @@ def api_make_order(token: str = Cookie(None)):
             """, (order_id, row[0], row[1], row[2]))
             cur.execute("""UPDATE products SET quantity = quantity - %s
             WHERE id = %s""", (row[1], row[0])) 
+            cur.execute("""UPDATE offers SET status = 'used'
+            WHERE buyer_id = %s AND product_id = %s AND status = 'accepted'""", (user[0], row[0]))
         cur.execute("DELETE FROM cart_items WHERE user_id = %s", (user[0],))
         conn.commit()
     except Exception:
