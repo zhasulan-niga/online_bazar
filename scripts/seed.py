@@ -1,5 +1,5 @@
 import csv
-from db import get_connection
+from app.core.db import get_connection
 
 conn = get_connection()
 cur = conn.cursor()

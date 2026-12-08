@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Cookie, HTTPException
 from pydantic import BaseModel
-from db import get_connection
-from auth import get_current_user
+from app.core.db import get_connection
+from app.routers.auth import get_current_user
 
 router = APIRouter()
 

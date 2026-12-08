@@ -1,8 +1,8 @@
-from db import get_connection
+from app.core.db import get_connection
 from fastapi import APIRouter, Cookie, HTTPException,Response
 from pydantic import BaseModel
 import secrets
-from db import get_connection, hash_password
+from app.core.db import get_connection, hash_password
 import psycopg2
 
 router = APIRouter()
