@@ -1,10 +1,17 @@
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-
 from app.routers import auth, cart, offers, orders, products, seller
+from app.core.errors import AppError
+
+
 
 app = FastAPI(title="Online Bazar")
+
+@app.exception_handler(AppError)
+def handle_app_error(request: Request, exc: AppError):
+    return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
+
 
 app.include_router(auth.router)
 app.include_router(products.router)
