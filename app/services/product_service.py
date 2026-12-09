@@ -29,3 +29,9 @@ def update_product(seller_id: int, product_id: int, price: float, quantity: int)
 def delete_product(seller_id: int, product_id: int) -> None:
     if not products_repo.deactivate(product_id, seller_id):
         raise NotFoundError("Товар не найден")
+
+def get_catalog() -> list[dict]:
+    products = products_repo.get_catalog()
+    for product in products:
+        product["cheapest"] = product.pop("place") == 1
+    return products

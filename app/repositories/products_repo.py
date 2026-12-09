@@ -62,3 +62,24 @@ def update_price_quantity(product_id: int, seller_id: int, price: float, quantit
     conn.commit()
     conn.close()
     return updated == 0
+
+def get_catalog() -> list[dict]:
+    """Все активные товары с местом по цене внутри категории (RANK)."""
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT products.id, products.name, products.category, products.price, products.unit, users.username, 
+                RANK() OVER(PARTITION BY products.category ORDER BY products.price) AS place
+        FROM products
+        JOIN users ON users.id = products.seller_id
+        WHERE products.is_active = TRUE
+        ORDER BY products.id
+    """)
+    rows = cur.fetchall()
+    conn.close()
+    return [
+        {"id": r[0], "name": r[1],
+         "category": r[2], "price": float(r[3]),
+         "unit": r[4], "username": r[5], "place": r[6]}
+        for r in rows
+    ]
