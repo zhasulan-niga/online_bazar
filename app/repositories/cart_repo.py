@@ -31,8 +31,25 @@ def set_quantity(user_id: int, product_id: int, quantity: int) -> bool:
     cur = conn.cursor()
     cur.execute("""
         UPDATE cart_items
-        SET quantity - %s
+        SET quantity = %s
         WHERE user_id = %s
             AND product_id = %s
     """, (quantity, user_id, product_id))
-    update
+    updated = cur.rowcount
+    conn.commit()
+    conn.close()
+    return updated > 0
+
+def remove_item(user_id: int, product_id: int) -> bool:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        DELETE FROM cart_items 
+        WHERE user_id = %s
+            AND product_id = %s
+    """, (user_id, product_id))
+    deleted = cur.rowcount
+    conn.commit()
+    conn.close()
+    return deleted > 0 
+
