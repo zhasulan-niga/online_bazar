@@ -35,4 +35,4 @@ def set_quantity(user_id: int, product_id: int, quantity: int) -> bool:
         WHERE user_id = %s
             AND product_id = %s
     """, (quantity, user_id, product_id))
-    updated 
+    update
