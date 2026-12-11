@@ -6,5 +6,6 @@ OFFER_ACCEPTED = "accepted"
 OFFER_REJECTED = "rejected"
 OFFER_USED = "used"
 
+SESSION_SECONDS = 3600
 
 
