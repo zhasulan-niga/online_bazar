@@ -25,7 +25,7 @@ def _check_password(password: str) -> None:
 def login(username: str, password: str) -> dict:
     user = users_repo.get_by_username(username)
     if user is None or user["password"] != hash_password(password):
-        raise UnauthorizedError("Неыерный логин и пароль")
+        raise UnauthorizedError("Неверный логин и пароль")
     token = secrets.token_hex(32)
     sessions_repo.create(token, user["id"])
     return {"token": token, "role": user["role"]}

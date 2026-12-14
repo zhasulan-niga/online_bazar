@@ -10,6 +10,7 @@ function addLink(text, href) {
 async function loadHome() {
     const response = await fetch("/api/me");
     const hello = document.getElementById("hello");
+    addLink("Отзывы", "/static/reviews.html");
 
     if (!response.ok) {
         hello.textContent = "Привет, гость!";

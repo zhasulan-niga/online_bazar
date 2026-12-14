@@ -25,4 +25,6 @@ PASSWORD_MAX_LEN = 25
 USERNAME_PATTERN = r"[A-Za-z0-9_]+"
 PASSWORD_PATTERN = r"[A-Za-z0-9!@#$%^&*_-]+"
 
+REVIEW_MAX_LEN = 500
+
 

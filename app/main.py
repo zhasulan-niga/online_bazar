@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from app.routers import auth, cart, offers, orders, products, seller
+from app.routers import auth, cart, offers, orders, products, seller, reviews
 from app.core.errors import AppError
 
 
@@ -19,6 +19,7 @@ app.include_router(cart.router)
 app.include_router(orders.router)
 app.include_router(seller.router)
 app.include_router(offers.router)
+app.include_router(reviews.router)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
