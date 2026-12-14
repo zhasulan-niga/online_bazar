@@ -1,13 +1,13 @@
 from app.core.db import get_connection
 from app.core.constants import OFFER_ACCEPTED, OFFER_USED
-from app.core.db import get_connection
 
 def get_by_seller(seller_id: int) -> list[dict]:
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
         SELECT orders.id, orders.created_at, users.username,
-                products.name, order_items.quantity, products.unit, order_items.price
+                products.name, order_items.quantity, products.unit, 
+                order_items.price, order_items.id, order_items.status
         FROM order_items
         JOIN orders ON orders.id = order_items.order_id
         JOIN products ON products.id = order_items.product_id
@@ -21,7 +21,9 @@ def get_by_seller(seller_id: int) -> list[dict]:
         {"order_id": r[0], "date": r[1],
          "buyer": r[2], "name": r[3],
          "quantity": r[4], "unit": r[5],
-         "price": float(r[6])}
+         "price": float(r[6]), "item_id": r[7],
+         "status": r[8]
+         }
         for r in rows
     ]
 
@@ -86,17 +88,49 @@ def get_by_buyer(buyer_id: int) -> list[dict]:
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        SELECT orders.id, orders.created_at, orders.status,
-               SUM(order_items.quantity * order_items.price)
-        FROM orders
-        JOIN order_items ON order_items.order_id = orders.id
+        SELECT orders.id, orders.created_at, products.name,
+        order_items.quantity, products.unit, order_items.price,
+        order_items.id, order_items.status
+        FROM order_items
+        JOIN orders ON orders.id = order_items.order_id
+        JOIN products ON products.id = order_items.product_id
         WHERE orders.buyer_id = %s
-        GROUP BY orders.id
         ORDER BY orders.created_at DESC
     """, (buyer_id,))
     rows = cur.fetchall()
     conn.close()
     return [
-        {"id": r[0], "date": r[1], "status": r[2], "total": float(r[3])}
+        {"order_id": r[0], "date": r[1], 
+         "name": r[2], "quantity": r[3],
+         "unit": r[4], "price": float(r[5]),
+         "item_id": r[6], "status": r[7]}
         for r in rows
     ]
+def get_item(item_id: int) -> dict | None:
+    """Позиций заказа: её статус, продавец и покпатель (для проверки прав). """
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT order_items.status, products.seller_id,
+            orders.buyer_id
+        FROM order_items
+        JOIN products ON products.id = order_items.product_id
+        JOIN orders ON orders.id = order_items.order_id
+        WHERE order_items.id = %s 
+    """, (item_id,))
+    row = cur.fetchone()
+    conn.close()
+    if row is None:
+        return None
+    return {"status": row[0], "seller_id": row[1], "buyer_id": row[2]}
+
+def set_item_status(item_id: int, status: str) -> None:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        UPDATE order_items 
+        SET status = %s
+        WHERE id = %s 
+    """, (status, item_id),)
+    conn.commit()
+    conn.close()

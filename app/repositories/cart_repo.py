@@ -8,6 +8,7 @@ def get_items(user_id: int) -> list[dict]:
             FROM cart_items
             JOIN products ON products.id = cart_items.product_id
             WHERE cart_items.user_id = %s
+            ORDER BY products.name
         """, (user_id,))
     rows = cur.fetchall()
     conn.close()

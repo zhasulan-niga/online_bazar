@@ -1,4 +1,5 @@
-const units = {kg: "кг", units:"шт", packs:"уп"};
+const units = {kg: "кг", unit: "шт", packs: "уп"};
+const statusNames = {new: "Принят", preparing: "Собирается", shipping: "В пути", received: "Получен"};
 
 async function loadMyProducts() {
     const response = await fetch("/api/seller/products");
@@ -89,7 +90,6 @@ async function editProduct(id, OldPrice, OldQuantity) {
     }
     loadMyProducts();
 }
-
 async function loadSellerOrders() {
     const response = await fetch("/api/seller/orders");
     const data = await response.json();
@@ -97,16 +97,37 @@ async function loadSellerOrders() {
     list.textContent = "";
     if (!response.ok) return;
     if (data.length === 0) {
-        list.textContent = "Пока никто ничего не заказал";
+        list.textContent = "Пока никто ничего не заказал"
         return;
     }
     for (const o of data) {
         const li = document.createElement("li");
-        li.textContent = "Заказ №" + o.order_id + " (" + o.date.slice(0, 10) + "): "
-        + o.buyer + " купил " +  o.name + " - " + o.quantity + " " 
-        + units[o.unit] + " x " + o.price + " тг";
+        li.textContent = "Заказ №" + o.order_id + " ("
+        + o.date.slice(0, 10) + "): " + o.buyer + " купил "
+        + o.name + " - " + o.quantity + " " + units[o.unit] + " x " 
+        + o.price + " тг - " + statusNames[o.status] + " ";
+
+        if (o.status === "new" || o.status === "preparing") {
+            const nextBtn = document.createElement("button");
+            nextBtn.textContent = "Дальше";
+            nextBtn.onclick = function () {
+                advanceStatus(o.item_id);
+            };
+            li.appendChild(nextBtn);
+        }
         list.appendChild(li);
     }
+}
+
+async function advanceStatus(itemId) {
+    const response = await fetch("/api/seller/orders/" + itemId + "/next",
+        {method: "PUT"});
+    const data = await response.json();
+    if (!response.ok) {
+        alert(data.detail);
+        return;
+    }
+    loadSellerOrders();
 }
 
 loadSellerOrders();

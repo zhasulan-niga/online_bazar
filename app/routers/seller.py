@@ -35,3 +35,8 @@ def delete_product(product_id: int, user=Depends(seller_only)):
 def seller_orders(user=Depends(seller_only)):
     return order_service.get_seller_orders(user[0])
 
+@router.put("/api/seller/orders/{item_id}/next")
+def advance_order_status(item_id: int, user=Depends(seller_only)):
+    new_status = order_service.advance_status(user[0], item_id)
+    return {"message": "Статус изменён", "status": new_status}
+
