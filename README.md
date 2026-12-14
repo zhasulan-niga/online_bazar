@@ -1,7 +1,7 @@
 # Online Bazar
 
 Маркетплейс фруктов и овощей с несколькими продавцами.
-Сервер FastAPI + PostgreSQL, два клиента: сайт (HTML/JS) и десктоп для продавца (PyQt5).
+Сервер FastAPI + PostgreSQL, два клиента: сайт (HTML/JS) 
 
 ## Архитектура
 Слоистый монолит:
@@ -17,4 +17,3 @@
 3. Задать пароль БД и запустить сервер (PowerShell):
    `$env:DB_PASSWORD="ваш_пароль"; py -m uvicorn app.main:app --reload`
 4. Открыть http://127.0.0.1:8000
-5. Десктоп-клиент продавца: `py desktop/desktop.py`
