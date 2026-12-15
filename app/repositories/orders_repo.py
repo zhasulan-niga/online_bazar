@@ -134,3 +134,11 @@ def set_item_status(item_id: int, status: str) -> None:
     """, (status, item_id),)
     conn.commit()
     conn.close()
+
+def count_orders(buyer_id: int) -> int:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM orders WHERE buyer_id = %s", (buyer_id,))
+    count = cur.fetchone()[0]
+    conn.close()
+    return count

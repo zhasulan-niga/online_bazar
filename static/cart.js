@@ -65,8 +65,13 @@ async function removeItem(productId) {
     loadCart();
 }
 
-async function makeOrder() {
-    const  response = await fetch("/api/order", {method: "POST"});
+async function makeOrder() {    
+    const promo = document.getElementById("promo").value;
+    const response = await fetch("/api/order", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({promo_code: promo})
+    });
     const data = await response.json();
 
     if (response.ok) {
@@ -78,5 +83,13 @@ async function makeOrder() {
     loadCart();
 }
 
+async function loadPromo() {
+    const response = await fetch("/api/orders/promo");
+    if (!response.ok) return;
+    const data = await response.json();
+    document.getElementById("promo-block").style.display = data.promo_available ? "block" : "none";
+}
+
 document.getElementById("order-btn").onclick = makeOrder;
 loadCart();
+loadPromo();
