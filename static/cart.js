@@ -79,12 +79,13 @@ async function makeOrder() {
     } else {
         alert(data.detail);
     }
-    
+
     loadCart();
+    loadPromo();
 }
 
 async function loadPromo() {
-    const response = await fetch("/api/orders/promo");
+    const response = await fetch("/api/orders/status");
     if (!response.ok) return;
     const data = await response.json();
     document.getElementById("promo-block").style.display = data.promo_available ? "block" : "none";

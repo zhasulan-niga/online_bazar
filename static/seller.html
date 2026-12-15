@@ -2,42 +2,54 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Кабинет продавца</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <button onclick="logout()">Выйти</button><br>
-        <a href="/">Главная</a><br>
-        <a href="/static/reviews.html">Отзывы</a><br>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/seller.html" class="active"><span>🧺</span>Кабинет</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+            </nav>
+            <button class="btn-ghost" onclick="logout()">Выйти</button>
+        </header>
 
+        <main class="container">
+            <h1>Кабинет продавца</h1>
 
-        <h1>Кабинет продавца</h1>
-        <h2>Мои товары</h2>
-        <ul id="my-products"></ul>
-        <p id="message"></p>
+            <h2>Мои товары</h2>
+            <ul id="my-products"></ul>
+            <p id="message"></p>
 
-        <h2>Заказы покупателей</h2>
-        <ul id="seller-orders"></ul>
+            <h2>Заказы покупателей</h2>
+            <ul id="seller-orders"></ul>
 
-        <h2>Предложение цены</h2>
-        <ul id="offers"></ul>
+            <h2>Предложения цены</h2>
+            <ul id="offers"></ul>
 
-        <h2>Добавить товары</h2>
-        <input id="name" placeholder="Название"><br>
-        <input id="price" type="number" placeholder="Цена"><br>
-        <input id="quantity" type="number" placeholder="Количество"><br>
-        <select id="category">
-            <option value="vegetables">Овощи</option>
-            <option value="fruits">Фрукты</option>
-            <option value="greens">Зелень</option>
-            <option value="berries">Ягоды</option>
-            <option value="exotics">Экзотика</option>
-        </select><br>
-        <select id="unit">
-            <option value="kg">кг</option>
-            <option value="units">шт</option>
-            <option value="packs">уп</option>
-        </select><br>
-        <button id="add-btn">Добавить</button>
+            <h2>Добавить товар</h2>
+            <div class="panel">
+                <input id="name" placeholder="Название">
+                <input id="price" type="number" placeholder="Цена">
+                <input id="quantity" type="number" placeholder="Количество">
+                <select id="category">
+                    <option value="vegetables">Овощи</option>
+                    <option value="fruits">Фрукты</option>
+                    <option value="greens">Зелень</option>
+                    <option value="berries">Ягоды</option>
+                    <option value="exotics">Экзотика</option>
+                </select>
+                <select id="unit">
+                    <option value="kg">кг</option>
+                    <option value="units">шт</option>
+                    <option value="packs">уп</option>
+                </select>
+                <button id="add-btn" class="btn-big">Добавить</button>
+            </div>
+        </main>
 
         <script src="/static/common.js"></script>
         <script src="/static/seller.js"></script>

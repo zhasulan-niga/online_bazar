@@ -2,18 +2,33 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Мои заказы</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <a href="/">Главная</a>
-        <a href="/static/products.html">Витрина</a>
-        <a href="/static/cart.html">Корзина</a>
-        <h1>Мои заказы</h1>
-        <ul id="orders"></ul>
-        <p id="message"></p>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/products.html"><span>🍎</span>Товары</a>
+                <a href="/static/cart.html"><span>🛒</span>Корзина</a>
+                <a href="/static/orders.html" class="active"><span>📦</span>Заказы</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+            </nav>
+            <button class="btn-ghost" onclick="logout()">Выйти</button>
+        </header>
 
-        <h2>Мои предложения цены</h2>
-        <ul id="my-offers"></ul>
+        <main class="container">
+            <h1>Мои заказы</h1>
+            <div id="loyal-card" class="card"></div>
+
+            <ul id="orders"></ul>
+            <p id="message"></p>
+
+            <h2>Мои предложения цены</h2>
+            <ul id="my-offers"></ul>
+        </main>
 
         <script src="/static/orders.js"></script>
         <script src="/static/common.js"></script>

@@ -1,0 +1,479 @@
+/* ==========================================================
+   Online Bazar: общий стиль (вдохновлён Glovo / Wolt)
+   Mobile-first: сначала телефон, потом широкий экран.
+   ========================================================== */
+
+:root {
+    --brand: #F5A623;
+    --brand-dark: #E08E0B;
+    --brand-light: #FFF1D6;
+    --green: #2E7D3A;
+    --green-dark: #1F3D2B;
+    --bg: #F7F7F5;
+    --card: #FFFFFF;
+    --text: #1E1E1E;
+    --muted: #7A7A7A;
+    --border: #ECECEC;
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 80px;            /* место под нижнее меню на телефоне */
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 8px 0 16px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 28px 0 12px;
+}
+
+p {
+    margin: 8px 0;
+}
+
+/* ---------- Верхняя панель ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--card);
+    box-shadow: 0 1px 0 var(--border);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    color: var(--green-dark);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.brand-small {
+    color: var(--brand-dark);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 2px;
+}
+
+/* ---------- Меню: снизу на телефоне, сверху на компьютере ---------- */
+.nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px;
+    background: var(--card);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav a span {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.nav a.active,
+.nav a:hover {
+    color: var(--brand-dark);
+    text-decoration: none;
+}
+
+/* ---------- Ссылки ---------- */
+a {
+    color: var(--green);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Кнопки ---------- */
+button {
+    background: var(--brand);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    margin: 4px 4px 4px 0;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+    background: var(--brand-dark);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.btn-big {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px;
+    font-size: 17px;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+    background: var(--border);
+}
+
+/* ---------- Поля ввода ---------- */
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: 16px;
+    font-family: inherit;
+}
+
+textarea {
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-light);
+}
+
+/* ---------- Списки = карточки ---------- */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Текст строки сверху, кнопки отдельным рядом под ним */
+li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+}
+
+li::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+}
+
+li button {
+    order: 2;
+    margin: 10px 0 0;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+/* Каталог: сетка карточек */
+#list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+#list li {
+    margin: 0;
+    min-height: 120px;
+    border-top: 6px solid var(--brand);
+}
+
+/* ---------- Панель (формы, итоги) ---------- */
+.panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow: var(--shadow);
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+#total {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--green-dark);
+}
+
+#promo-block p {
+    color: var(--muted);
+}
+
+/* ---------- Главная: баннер и плитки ---------- */
+.hero {
+    background: linear-gradient(135deg, #F5A623, #F28C28);
+    color: white;
+    border-radius: 24px;
+    padding: 28px 22px;
+    margin: 8px 0 20px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.hero p {
+    margin: 0;
+    opacity: 0.95;
+}
+
+#hello {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tiles,
+#links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tile,
+#links li {
+    margin: 0;
+    padding: 0;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 8px;
+    color: var(--text);
+    text-align: center;
+}
+
+.tile:hover {
+    background: var(--brand-light);
+    text-decoration: none;
+}
+
+.tile span {
+    font-size: 36px;
+}
+
+#links li a {
+    display: block;
+    width: 100%;
+    padding: 22px 16px;
+    color: var(--green-dark);
+    font-size: 17px;
+    text-align: center;
+}
+
+#links li a:hover {
+    background: var(--brand-light);
+    text-decoration: none;
+}
+
+/* ---------- Вход и регистрация ---------- */
+.auth {
+    max-width: 420px;
+    margin: 32px auto;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: var(--shadow);
+}
+
+.auth h1 {
+    text-align: center;
+}
+
+.auth button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.auth p {
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- Подвал ---------- */
+footer {
+    max-width: 960px;
+    margin: 32px auto 0;
+    padding: 16px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+footer a {
+    margin: 0 6px;
+}
+
+/* ---------- Карта постоянного клиента ---------- */
+.card {
+    width: 100%;
+    max-width: 340px;
+    height: 200px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #F5A623, #F28C28);
+    color: white;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card-loyal {
+    background: linear-gradient(135deg, #1F3D2B, #3FAE5A);
+}
+
+.card-brand { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+.card-name { font-size: 18px; }
+.card-status { font-size: 14px; }
+
+.card-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.card-fill { height: 100%; background: white; }
+
+/* ==========================================================
+   Широкий экран (планшет и компьютер)
+   ========================================================== */
+@media (min-width: 720px) {
+    body {
+        padding-bottom: 0;
+    }
+
+    .topbar {
+        padding: 14px 32px;
+    }
+
+    .nav {
+        position: static;
+        box-shadow: none;
+        padding: 0;
+        gap: 4px;
+    }
+
+    .nav a {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 15px;
+        padding: 8px 14px;
+    }
+
+    .nav a span {
+        font-size: 16px;
+    }
+
+    .nav a.active {
+        background: var(--brand-light);
+    }
+
+    #list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tiles {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    #links {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero {
+        padding: 40px 36px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}

@@ -2,17 +2,29 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Товары</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <h1>Товары</h1>
-        <ul id="list"></ul>
-        <a href="/static/cart.html"></a>
-        <a href="/">Главная</a><br>
-        <a href="/static/cart.html">Корзина</a><br>
-        <button onclick="logout()">Выйти</button>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/products.html" class="active"><span>🍎</span>Товары</a>
+                <a href="/static/cart.html"><span>🛒</span>Корзина</a>
+                <a href="/static/orders.html"><span>📦</span>Заказы</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+            </nav>
+            <button class="btn-ghost" onclick="logout()">Выйти</button>
+        </header>
+
+        <main class="container">
+            <h1>Товары</h1>
+            <ul id="list"></ul>
+        </main>
 
         <script src="/static/products.js"></script>
         <script src="/static/common.js"></script>
     </body>
-    </html>
+</html>

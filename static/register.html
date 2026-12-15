@@ -2,22 +2,30 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Регистрация</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <h1>Регистрация</h1>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+        </header>
 
-        <input id="username" placeholder="Логин"><br>
-        <input id="password" type="password" placeholder="Пароль"><br>
-        <select id="role">
-            <option value="buyer">Покупатель</option>
-            <option value="seller">Продавец</option>
-        </select><br>
-        <input id="first_name" placeholder="Имя"><br>
-        <input id="last_name" placeholder="Фамилия"><br>
-        <button id="register-btn">Зарегистрироваться</button>
-
-        <p>Уже есть аккаунт?<a href="/static/login.html">Войти</a></p>
+        <main class="container">
+            <div class="auth">
+                <h1>Регистрация</h1>
+                <input id="username" placeholder="Логин (5–25 символов)">
+                <input id="password" type="password" placeholder="Пароль (8–25 символов)">
+                <select id="role">
+                    <option value="buyer">Покупатель</option>
+                    <option value="seller">Продавец</option>
+                </select>
+                <input id="first_name" placeholder="Имя">
+                <input id="last_name" placeholder="Фамилия">
+                <button id="register-btn">Зарегистрироваться</button>
+                <p>Уже есть аккаунт? <a href="/static/login.html">Войти</a></p>
+            </div>
+        </main>
 
         <script src="/static/register.js"></script>
     </body>

@@ -2,20 +2,30 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Отзывы</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <a href="/">Главная</a>
-        <h1>Отзывы о сайте</h1>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/reviews.html" class="active"><span>💬</span>Отзывы</a>
+                <a href="/static/about.html"><span>ℹ️</span>О нас</a>
+            </nav>
+        </header>
 
-        <textarea id="review-text" rows="4" cols="50" maxlength="500"
-        placeholder="Ваш отзыв или предложение"></textarea><br>
-        <button id="review-btn">Отправить</button>
+        <main class="container">
+            <h1>Отзывы о сайте</h1>
+            <div class="panel">
+                <textarea id="review-text" rows="4" maxlength="500" placeholder="Ваш отзыв или предложение"></textarea>
+                <button id="review-btn">Отправить</button>
+            </div>
+            <ul id="reviews"></ul>
+        </main>
 
-        <ul id="reviews"></ul>
-        
         <script src="/static/common.js"></script>
         <script src="/static/reviews.js"></script>
- 
     </body>
 </html>

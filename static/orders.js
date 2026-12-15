@@ -66,3 +66,38 @@ async function loadMyOffers() {
 }
 
 loadMyOffers();
+
+function addLine(parent, className, text) {
+    const div = document.createElement("div");
+    div.className = className;
+    div.textContent = text;
+    parent.appendChild(div);
+}
+
+async function loadCard() {
+    const meResponse = await fetch("/api/me");
+    const statusResponse = await fetch("/api/orders/status");
+    if (!meResponse.ok || !statusResponse.ok) return;
+    const me = await meResponse.json();
+    const s = await statusResponse.json();
+
+    const card = document.getElementById("loyal-card");
+    card.textContent = "";
+    if (s.loyal) card.classList.add("card-loyal");
+
+    addLine(card, "card-brand", "BAZAR ONLINE");
+    addLine(card, "card-name", me.username);
+    addLine(card, "card-status", s.loyal
+        ? "Постоянный клиент: скидка 5%"
+        : "Заказов: " + s.orders_count + " из " + s.loyal_goal + " до скидки 5%");
+
+    const bar = document.createElement("div");
+    bar.className = "card-bar";
+    const fill = document.createElement("div");
+    fill.className = "card-fill";
+    fill.style.width = Math.min(100, s.orders_count / s.loyal_goal * 100) + "%";
+    bar.appendChild(fill);
+    card.appendChild(bar);
+}
+
+loadCard();

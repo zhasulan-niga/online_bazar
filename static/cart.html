@@ -2,21 +2,36 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Корзина</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <h1>Корзина</h1>
-        <ul id="cart"></ul>
-        <p id="total"></p>
-        <div id="promo-block" style="display: none">
-            <p>Первый заказ? Промокод FIRST дает скидку 20%</p><br>
-            <input id="promo" placeholder="Промокод"><br>
-        </div>
-        <button id="order-btn">Оформить заказ</button><br>
-        <a href="/">Главная</a><br>
-        <a href="/static/products.html">Товары</a><br>
-        <a href="/static/orders.html">Мои заказы</a><br>
-        <button onclick="logout()">Выйти</button>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/products.html"><span>🍎</span>Товары</a>
+                <a href="/static/cart.html" class="active"><span>🛒</span>Корзина</a>
+                <a href="/static/orders.html"><span>📦</span>Заказы</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+            </nav>
+            <button class="btn-ghost" onclick="logout()">Выйти</button>
+        </header>
+
+        <main class="container">
+            <h1>Корзина</h1>
+            <ul id="cart"></ul>
+
+            <div class="panel">
+                <p id="total"></p>
+                <div id="promo-block" style="display: none">
+                    <p>Первый заказ? Промокод FIRST10 даёт скидку 20%</p>
+                    <input id="promo" placeholder="Промокод">
+                </div>
+                <button id="order-btn" class="btn-big">Оформить заказ</button>
+            </div>
+        </main>
 
         <script src="/static/cart.js"></script>
         <script src="/static/common.js"></script>

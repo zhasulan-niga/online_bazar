@@ -2,11 +2,69 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>О нас</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <a href="/">Главная</a>
-        <h1>О нас</h1>
-        <p>Информация о компании</p>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/"><span>🏠</span>Главная</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+                <a href="/static/about.html" class="active"><span>ℹ️</span>О нас</a>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="hero">
+                <h1>О нас</h1>
+                <p>Online Bazar — это базар, который всегда у вас в кармане.</p>
+            </section>
+
+            <div class="panel">
+                <h2>Кто мы</h2>
+                <p>Online Bazar — онлайн-площадка, где местные продавцы фруктов, овощей, зелени и ягод
+                встречаются с покупателями. Мы хотим, чтобы свежие продукты с рынка можно было купить
+                за пару минут, не выходя из дома, а продавцы получили простой способ продавать больше.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Как это работает</h2>
+                <p><b>Покупатель</b> выбирает товары у разных продавцов, складывает их в одну корзину
+                и оформляет заказ. Статус заказа видно в разделе «Мои заказы»: принят, собирается, в пути, получен.</p>
+                <p><b>Продавец</b> добавляет свои товары, следит за остатками, получает заказы
+                и сам двигает их по статусам в личном кабинете.</p>
+            </div>
+
+            <h2>Почему с нами удобно</h2>
+            <div class="tiles">
+                <div class="tile"><span>🧺</span>Много продавцов в одном месте</div>
+                <div class="tile"><span>🤝</span>Можно предложить свою цену, как на настоящем базаре</div>
+                <div class="tile"><span>🎁</span>Скидка 20% на первый заказ по промокоду</div>
+                <div class="tile"><span>💳</span>Карта постоянного клиента: −5% с 10-го заказа</div>
+                <div class="tile"><span>💬</span>Отзывы и предложения прямо на сайте</div>
+            </div>
+
+            <div class="panel">
+                <h2>Наша цель</h2>
+                <p>Сохранить дух живого базара: свежие продукты, честные цены и возможность поторговаться,
+                но сделать покупки быстрыми и удобными. Дальше мы планируем добавить доставку курьерами,
+                онлайн-оплату и мобильное приложение.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Связаться с нами</h2>
+                <p>Пишите в отзывах на сайте или в наших соцсетях:
+                    <a href="https://instagram.com/myproject24112026" target="_blank">Instagram</a>,
+                    <a href="https://www.tiktok.com/@online_bazar.app" target="_blank">TikTok</a>,
+                    <a href="https://www.facebook.com/profile.php?id=61597620989287" target="_blank">Facebook</a>.
+                </p>
+            </div>
+        </main>
+
+        <footer>
+            <p>© Online Bazar, 2026. Учебный проект.</p>
+        </footer>
     </body>
 </html>

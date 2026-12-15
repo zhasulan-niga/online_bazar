@@ -2,23 +2,48 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Online Bazar</title>
+        <link rel="stylesheet" href="/static/style.css">
     </head>
     <body>
-        <h1>Online Bazar</h1>
-        <p id="hello"></p>
-        <ul id="links"></ul>
+        <header class="topbar">
+            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
+            <nav class="nav">
+                <a href="/" class="active"><span>🏠</span>Главная</a>
+                <a href="/static/reviews.html"><span>💬</span>Отзывы</a>
+                <a href="/static/about.html"><span>ℹ️</span>О нас</a>
+            </nav>
+        </header>
 
-        <p><a href="/static/about.html">О нас</a></p>
+        <main class="container">
+            <section class="hero">
+                <h1>Свежее с базара</h1>
+                <p>Фрукты, овощи и зелень от продавцов города с доставкой к вашей двери.</p>
+            </section>
+
+            <p id="hello"></p>
+            <ul id="links"></ul>
+
+            <h2>Категории</h2>
+            <div class="tiles">
+                <a class="tile" href="/static/products.html"><span>🥕</span>Овощи</a>
+                <a class="tile" href="/static/products.html"><span>🍎</span>Фрукты</a>
+                <a class="tile" href="/static/products.html"><span>🌿</span>Зелень</a>
+                <a class="tile" href="/static/products.html"><span>🍓</span>Ягоды</a>
+                <a class="tile" href="/static/products.html"><span>🥭</span>Экзотика</a>
+            </div>
+        </main>
 
         <footer>
             <p>Мы в соцсетях:
-                <a href="https://instagram.com/myproject24112026" target="_blank">Instagram</a> |
-                <a href="https://www.tiktok.com/@online_bazar.app"target="_blank">TikTok</a> |
-                <a href="https://www.facebook.com/profile.php?id=61597620989287"target="_blank">Facebook</a>
+                <a href="https://instagram.com/myproject24112026" target="_blank">Instagram</a>
+                <a href="https://www.tiktok.com/@online_bazar.app" target="_blank">TikTok</a>
+                <a href="https://www.facebook.com/profile.php?id=61597620989287" target="_blank">Facebook</a>
             </p>
+            <p>© Online Bazar, 2026</p>
         </footer>
-        
+
         <script src="/static/common.js"></script>
         <script src="/static/index.js"></script>
     </body>
