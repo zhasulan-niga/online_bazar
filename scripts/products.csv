@@ -1,10 +1,308 @@
 seller_username,name,category,price,quantity,unit
-fermer1,Огурцы,vegetables,1200,100,kg
-fermer1,Баклажаны,vegetables,500,50,kg
-fermer1,Кабачки,vegetables,800,50,kg
-fermer2,Бананы,fruits,1000,80,kg
-fermer2,Груша,fruits,1500,50,kg
-fermer2,Мандарины,fruits,1500,80,kg
-fermer3,Укроп,greens,1500,10,kg
-fermer3,Кинза,greens,200,30,packs
-fermer3,Лук Парей,greens,500,20,units
+baursak_house,Чебуреки,bakery,400,30,units
+muzdai_tagam,Овощная смесь замороженная,frozen,1200,40,packs
+yagodka_kz,Вишня,berries,1800,60,kg
+myaso_erlan,Индейка филе,meat,3500,20,kg
+baursak_house,Бородинский хлеб,bakery,350,80,units
+fruit_bakyt,Виноград чёрный,fruits,1600,50,kg
+kazy_karta,Куриное филе,meat,2600,100,kg
+muzdai_tagam,Ягоды замороженные,frozen,2000,30,packs
+medovik_kz,Чак-чак,sweets,3500,60,kg
+yagodka_kz,Смородина красная,berries,1900,30,kg
+fruit_bakyt,Абрикосы,fruits,1600,30,kg
+ogorod_aidar,Кабачки,vegetables,800,50,kg
+kazy_karta,Курица целая,meat,1900,20,kg
+medovik_kz,Пахлава,sweets,4500,50,kg
+medovik_kz,Рахат-лукум,sweets,3000,30,kg
+yagodka_kz,Клубника,berries,2500,30,kg
+nan_pekarnya,Пирожки с картошкой,bakery,200,50,units
+ogorod_aidar,Микрозелень,greens,800,100,packs
+fruit_bakyt,Яблоки Голден,fruits,850,60,kg
+kumys_dala,Сметана,dairy,860,20,units
+sut_auyl,Сыр Российский,dairy,4200,100,kg
+sok_bagy,Морс клюквенный,drinks,800,40,units
+kumys_dala,Сыр брынза,dairy,3500,100,kg
+kazy_karta,Баранина,meat,4500,20,kg
+fruit_bakyt,Бананы,fruits,1000,20,kg
+bakhsha_almaty,Огурцы,vegetables,1200,30,kg
+zelen_gulnara,Салат ромэн,greens,650,100,units
+shai_uyi,Кофе в зёрнах,drinks,4500,30,packs
+ogorod_aidar,Тыква,vegetables,350,80,kg
+sut_auyl,Сыр брынза,dairy,3320,40,kg
+nan_pekarnya,Булочки с изюмом,bakery,150,20,units
+spice_bazar,Кориандр семена,spices,2500,80,kg
+kumys_dala,Компот вишнёвый,drinks,700,25,units
+shai_uyi,Квас хлебный,drinks,480,30,units
+sok_bagy,Сок яблочный,drinks,700,60,units
+zelen_gulnara,Кинза,greens,200,20,packs
+nan_pekarnya,Баурсаки,bakery,1350,20,kg
+sad_aport,Черешня,berries,2800,30,kg
+fruit_bakyt,Питахайя,exotics,1200,60,units
+sok_bagy,Лимонад Тархун,drinks,550,40,units
+zelen_gulnara,Шпинат,greens,450,40,packs
+baursak_house,Сочники,bakery,300,60,units
+myaso_erlan,Печень говяжья,meat,2200,30,kg
+fruit_bakyt,Гранат,fruits,1500,60,kg
+shai_uyi,Какао,drinks,1800,35,packs
+medovik_kz,Изюм,sweets,2500,80,kg
+spice_bazar,Соль гималайская,spices,880,40,packs
+nan_pekarnya,Хлеб ржаной,bakery,250,50,units
+ogorod_aidar,Салат айсберг,greens,600,60,units
+sok_bagy,Компот из сухофруктов,drinks,650,40,units
+shai_uyi,Sprite,drinks,330,40,units
+sok_bagy,Вода питьевая,drinks,200,120,units
+kazy_karta,Манты замороженные,frozen,2800,30,kg
+spice_bazar,Куркума,spices,280,60,packs
+zira_master,Приправа для плова,spices,450,50,packs
+myaso_erlan,Говяжья вырезка,meat,6500,40,kg
+myaso_erlan,Пельмени домашние,frozen,2600,50,kg
+medovik_kz,Миндаль,sweets,6000,80,kg
+shai_uyi,Сбитень медовый,drinks,900,25,units
+spice_bazar,Хмели-сунели,spices,350,80,packs
+nan_pekarnya,Лаваш,bakery,200,80,packs
+yagodka_kz,Ежевика,berries,3800,80,packs
+fruit_bakyt,Гуава,exotics,880,20,units
+sad_aport,Апельсины,fruits,1100,100,kg
+zira_master,Лавровый лист,spices,150,30,packs
+shirin_sweets,Курага,sweets,3200,20,kg
+fruit_bakyt,Грейпфрут,fruits,1300,40,kg
+sad_aport,Сок яблочный,drinks,650,40,units
+kazy_karta,Жая,meat,8000,30,kg
+ogorod_aidar,Капуста пекинская,vegetables,700,20,kg
+yagodka_kz,Рябина,berries,900,20,kg
+spice_bazar,Зира,spices,4050,20,kg
+sad_aport,Крыжовник,berries,1600,60,kg
+bakhsha_almaty,Грибы шампиньоны,vegetables,1500,30,kg
+baursak_house,Торт Медовик,bakery,6000,50,units
+yagodka_kz,Калина,berries,1160,60,kg
+ogorod_aidar,Редис,vegetables,810,20,kg
+sut_auyl,Курт,dairy,4000,60,kg
+zelen_gulnara,Щавель,greens,300,60,packs
+spice_bazar,Мускатный орех,spices,600,60,packs
+kazy_karta,Рёбрышки бараньи,meat,3800,30,kg
+yagodka_kz,Жимолость,berries,2520,60,kg
+sut_auyl,Айран,dairy,400,20,units
+baursak_house,Хлеб ржаной,bakery,240,60,units
+ogorod_aidar,Черемша,greens,600,40,packs
+kumys_dala,Масло сливочное,dairy,1200,20,packs
+muzdai_tagam,Пельмени домашние,frozen,2600,40,kg
+baursak_house,Ватрушки,bakery,320,40,units
+zelen_gulnara,Базилик,greens,350,80,packs
+kumys_dala,Кефир,dairy,500,80,units
+kazy_karta,Баранья нога,meat,4700,80,kg
+kumys_dala,Молоко козье,dairy,900,100,units
+shai_uyi,Чай с чабрецом,drinks,1300,40,packs
+ogorod_aidar,Кукуруза,vegetables,250,50,units
+shirin_sweets,Пахлава,sweets,4950,60,kg
+muzdai_tagam,Чебуреки замороженные,frozen,1800,30,kg
+sut_auyl,Сливки,dairy,900,100,units
+tropik_shop,Маракуйя,exotics,360,40,units
+sad_aport,Ирга,berries,1700,80,kg
+sok_bagy,Fanta Апельсин,drinks,420,60,units
+shai_uyi,Coca-Cola,drinks,470,40,units
+shai_uyi,Чай чёрный казахстанский,drinks,1200,60,packs
+myaso_erlan,Котлеты домашние,frozen,3200,40,kg
+nan_pekarnya,Ватрушки,bakery,300,80,units
+sok_bagy,Крем-сода,drinks,380,50,units
+sut_auyl,Масло сливочное,dairy,1080,40,packs
+nan_pekarnya,Кекс,bakery,1200,40,units
+kumys_dala,Шубат,dairy,1680,20,units
+fruit_bakyt,Маракуйя,exotics,400,40,units
+shirin_sweets,Зефир,sweets,2200,30,kg
+zelen_gulnara,Микрозелень,greens,720,60,packs
+zira_master,Паприка,spices,300,80,packs
+tropik_shop,Папайя,exotics,1500,80,units
+muzdai_tagam,Голубцы,frozen,2400,25,kg
+yagodka_kz,Крыжовник,berries,1680,40,kg
+baursak_house,Баурсаки,bakery,1500,40,kg
+sad_aport,Арбуз,fruits,250,60,kg
+fruit_bakyt,Физалис,exotics,900,80,packs
+sut_auyl,Сыр моцарелла,dairy,4500,50,kg
+zira_master,Душистый перец,spices,400,100,packs
+myaso_erlan,Конина,meat,4800,50,kg
+sad_aport,Малина,berries,3500,100,kg
+muzdai_tagam,Наггетсы куриные,frozen,2500,30,packs
+sad_aport,Шиповник,berries,1140,20,kg
+sut_auyl,Шубат,dairy,1600,30,units
+sok_bagy,Pepsi,drinks,440,70,units
+bakhsha_almaty,Сок гранатовый,drinks,1600,30,units
+ogorod_aidar,Руккола,greens,500,40,packs
+sok_bagy,Сок апельсиновый,drinks,900,50,units
+bakhsha_almaty,Помидоры,vegetables,1100,20,kg
+ogorod_aidar,Мята,greens,300,80,packs
+ogorod_aidar,Цветная капуста,vegetables,1360,40,kg
+yagodka_kz,Клюква,berries,3000,30,kg
+sut_auyl,Молоко 3.2%,dairy,450,40,units
+zira_master,Чили хлопья,spices,390,20,packs
+ogorod_aidar,Кресс-салат,greens,450,50,packs
+bakhsha_almaty,Цветная капуста,vegetables,1300,50,kg
+myaso_erlan,Баранья нога,meat,4230,20,kg
+bakhsha_almaty,Баклажаны,vegetables,900,80,kg
+sok_bagy,Минеральная вода Сарыагаш,drinks,350,100,units
+zelen_gulnara,Укроп,greens,200,100,packs
+bakhsha_almaty,Кукуруза,vegetables,220,40,units
+zelen_gulnara,Лук порей,greens,400,40,units
+baursak_house,Круассан,bakery,450,80,units
+spice_bazar,Чёрный перец молотый,spices,350,20,packs
+sad_aport,Хурма,fruits,1200,50,kg
+spice_bazar,Ванильный сахар,spices,150,60,packs
+sad_aport,Калина,berries,1100,50,kg
+fruit_bakyt,Карамбола,exotics,700,100,units
+muzdai_tagam,Вареники с творогом,frozen,2100,30,kg
+spice_bazar,Шафран,spices,1500,50,packs
+baursak_house,Самса с мясом,bakery,450,100,units
+fruit_bakyt,Айва,fruits,900,40,kg
+nan_pekarnya,Самса с мясом,bakery,470,40,units
+ogorod_aidar,Сельдерей,greens,500,60,units
+kumys_dala,Кумыс,dairy,1500,50,units
+fruit_bakyt,Фейхоа,exotics,2500,60,kg
+baursak_house,Хлеб белый,bakery,220,40,units
+bakhsha_almaty,Перец острый,vegetables,2200,100,kg
+zelen_gulnara,Мята,greens,330,20,packs
+ogorod_aidar,Перец болгарский,vegetables,1400,30,kg
+sad_aport,Клубника садовая,berries,2200,30,packs
+tropik_shop,Инжир,exotics,3500,20,kg
+fruit_bakyt,Яблоки зелёные,fruits,750,100,kg
+zira_master,Имбирь молотый,spices,300,50,packs
+yagodka_kz,Облепиха,berries,1500,80,kg
+zira_master,Корица,spices,400,30,packs
+myaso_erlan,Шұжық,meat,6500,80,kg
+zira_master,Зира,spices,4500,50,kg
+tropik_shop,Помело,exotics,1300,80,units
+zelen_gulnara,Тархун,greens,350,80,packs
+sad_aport,Клюква,berries,2700,40,kg
+sad_aport,Бананы,fruits,1100,60,kg
+nan_pekarnya,Пирог с яблоками,bakery,2500,40,units
+medovik_kz,Шоколадные конфеты,sweets,4000,80,kg
+ogorod_aidar,Баклажаны,vegetables,990,60,kg
+zelen_gulnara,Салат айсберг,greens,540,60,units
+ogorod_aidar,Лук репчатый,vegetables,220,50,kg
+zira_master,Соль гималайская,spices,800,80,packs
+tropik_shop,Рамбутан,exotics,4720,60,kg
+tropik_shop,Финики,exotics,2750,20,kg
+zelen_gulnara,Лук зелёный,greens,240,40,packs
+spice_bazar,Чили хлопья,spices,350,80,packs
+ogorod_aidar,Свёкла,vegetables,260,60,kg
+ogorod_aidar,Укроп,greens,180,20,packs
+shirin_sweets,Варенье абрикосовое,sweets,1700,40,units
+sut_auyl,Кумыс,dairy,1350,60,units
+shirin_sweets,Грецкий орех,sweets,3800,60,kg
+bakhsha_almaty,Чеснок,vegetables,1600,50,kg
+myaso_erlan,Манты замороженные,frozen,2900,30,kg
+fruit_bakyt,Арбуз,fruits,240,60,kg
+baursak_house,Хворост,bakery,1800,30,kg
+shirin_sweets,Шоколад Казахстан,sweets,900,100,units
+sad_aport,Нектарины,fruits,1800,40,kg
+baursak_house,Булочки с изюмом,bakery,160,40,units
+ogorod_aidar,Лук порей,greens,440,20,units
+tropik_shop,Киви,exotics,1400,50,kg
+tropik_shop,Лайм,exotics,2200,30,kg
+fruit_bakyt,Авокадо,exotics,600,100,units
+kumys_dala,Творог,dairy,1600,40,kg
+tropik_shop,Личи,exotics,4000,30,kg
+myaso_erlan,Говядина,meat,4200,80,kg
+medovik_kz,Чурчхела,sweets,500,80,units
+spice_bazar,Горчица зёрна,spices,1800,50,kg
+myaso_erlan,Баранина,meat,4280,40,kg
+fruit_bakyt,Ананас,exotics,1800,40,units
+fruit_bakyt,Папайя,exotics,1350,40,units
+shai_uyi,Fanta Апельсин,drinks,430,40,units
+bakhsha_almaty,Редис,vegetables,900,40,kg
+yagodka_kz,Шиповник,berries,1200,40,kg
+sad_aport,Персики,fruits,1700,20,kg
+kumys_dala,Каймак,dairy,3000,20,kg
+shai_uyi,Кисель ягодный,drinks,600,30,units
+ogorod_aidar,Лук зелёный,greens,250,60,packs
+fruit_bakyt,Финики,exotics,2500,30,kg
+bakhsha_almaty,Свёкла,vegetables,250,20,kg
+tropik_shop,Манго,exotics,900,40,units
+sok_bagy,Чай чёрный казахстанский,drinks,1250,30,packs
+fruit_bakyt,Кумкват,exotics,3000,30,kg
+nan_pekarnya,Блинчики с мясом,frozen,2300,20,kg
+kumys_dala,Йогурт натуральный,dairy,450,30,units
+shirin_sweets,Щербет,sweets,2800,30,kg
+muzdai_tagam,Вареники с картошкой,frozen,1700,40,kg
+muzdai_tagam,Манты с тыквой,frozen,2800,30,kg
+baursak_house,Батон нарезной,bakery,230,40,units
+yagodka_kz,Черника,berries,4500,30,kg
+kazy_karta,Утка,meat,2800,20,kg
+kazy_karta,Гусь,meat,3000,50,kg
+spice_bazar,Гвоздика,spices,450,40,packs
+sad_aport,Клубника,berries,2250,20,kg
+tropik_shop,Кокос,exotics,900,30,units
+sad_aport,Рябина,berries,990,20,kg
+nan_pekarnya,Хлеб белый,bakery,200,30,units
+sad_aport,Слива,fruits,1100,30,kg
+baursak_house,Багет,bakery,350,60,units
+shai_uyi,Кофе молотый,drinks,3200,40,packs
+shirin_sweets,Варенье малиновое,sweets,1890,60,units
+sad_aport,Голубика,berries,5000,80,packs
+bakhsha_almaty,Морковь,vegetables,280,50,kg
+sut_auyl,Тан,drinks,450,30,units
+sok_bagy,Лимонад домашний,drinks,700,40,units
+bakhsha_almaty,Газировка Дюшес,drinks,340,30,units
+ogorod_aidar,Картофель,vegetables,250,30,kg
+sad_aport,Лимоны,fruits,1400,60,kg
+fruit_bakyt,Мандарины,fruits,1200,40,kg
+zelen_gulnara,Салат листовой,greens,400,100,packs
+baursak_house,Лаваш,bakery,180,60,packs
+kazy_karta,Фарш говяжий,meat,3900,60,kg
+sad_aport,Виноград кишмиш,fruits,1800,60,kg
+muzdai_tagam,Блинчики с мясом,frozen,2200,30,kg
+sok_bagy,Лимонад Буратино,drinks,350,60,units
+sok_bagy,Coca-Cola,drinks,450,80,units
+ogorod_aidar,Брокколи,vegetables,1700,100,kg
+muzdai_tagam,Хинкали,frozen,2900,30,kg
+sok_bagy,Квас хлебный,drinks,450,50,units
+baursak_house,Лепёшка тандырная,bakery,240,40,units
+sut_auyl,Йогурт натуральный,dairy,500,20,units
+shirin_sweets,Халва,sweets,2500,20,kg
+tropik_shop,Гуава,exotics,800,30,units
+sok_bagy,Coca-Cola Zero,drinks,480,50,units
+sut_auyl,Иримшик,dairy,5000,80,kg
+sok_bagy,Газированная вода,drinks,250,100,units
+fruit_bakyt,Дыня торпеда,fruits,400,40,kg
+muzdai_tagam,Тесто для бешбармака,frozen,900,50,packs
+yagodka_kz,Земляника,berries,3600,30,packs
+ogorod_aidar,Петрушка,greens,200,50,packs
+sad_aport,Смородина чёрная,berries,2000,50,kg
+kumys_dala,Яйца куриные,dairy,900,50,packs
+bakhsha_almaty,Капуста белокочанная,vegetables,230,100,kg
+muzdai_tagam,Сырники,frozen,1900,25,kg
+nan_pekarnya,Торт Медовик,bakery,6600,20,units
+zira_master,Барбарис сушёный,spices,3000,80,kg
+sad_aport,Яблоки Апорт,fruits,900,100,kg
+zira_master,Кардамон,spices,700,80,packs
+tropik_shop,Мангостин,exotics,5000,40,kg
+muzdai_tagam,Котлеты куриные,frozen,2300,30,kg
+shirin_sweets,Мёд гречишный,sweets,4500,50,kg
+nan_pekarnya,Беляши,bakery,350,80,units
+zelen_gulnara,Тимьян,greens,500,20,packs
+fruit_bakyt,Рамбутан,exotics,4500,80,kg
+sad_aport,Груша,fruits,1300,60,kg
+fruit_bakyt,Хурма,fruits,1080,60,kg
+shirin_sweets,Мёд горный,sweets,5000,80,kg
+bakhsha_almaty,Кабачки,vegetables,840,60,kg
+sok_bagy,Schweppes Тоник,drinks,500,40,units
+sok_bagy,Газировка Дюшес,drinks,350,60,units
+medovik_kz,Мёд гречишный,sweets,4720,40,kg
+sad_aport,Брусника,berries,3200,100,kg
+sut_auyl,Яйца перепелиные,dairy,700,100,packs
+ogorod_aidar,Розмарин,greens,500,100,packs
+shirin_sweets,Нуга,sweets,3500,40,kg
+ogorod_aidar,Помидоры черри,vegetables,1800,60,kg
+shai_uyi,Чай зелёный,drinks,1400,50,packs
+spice_bazar,Корица,spices,440,60,packs
+medovik_kz,Варенье малиновое,sweets,1800,40,units
+myaso_erlan,Куриные крылья,meat,1800,40,kg
+medovik_kz,Сухофрукты ассорти,sweets,3500,20,kg
+baursak_house,Пирожки с картошкой,bakery,180,20,units
+medovik_kz,Пряники,sweets,1600,60,kg
+sut_auyl,Сметана,dairy,900,40,units
+kazy_karta,Тесто для бешбармака,frozen,950,40,packs
+nan_pekarnya,Лепёшка тандырная,bakery,250,40,units
+fruit_bakyt,Лайм,exotics,2420,20,kg
+sok_bagy,Сок гранатовый,drinks,1500,40,units
+kumys_dala,Ряженка,dairy,550,30,units
+sad_aport,Жимолость,berries,2400,100,kg
+myaso_erlan,Казы,meat,7500,80,kg

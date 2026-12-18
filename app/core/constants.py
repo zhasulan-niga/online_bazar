@@ -1,5 +1,6 @@
 ROLE_BUYER = "buyer"
 ROLE_SELLER = "seller"
+ROLE_MANAGER = "manager"
 
 OFFER_PENDING = "pending"
 OFFER_ACCEPTED = "accepted"
@@ -27,11 +28,21 @@ PASSWORD_PATTERN = r"[A-Za-z0-9!@#$%^&*_-]+"
 
 REVIEW_MAX_LEN = 500
 
+SUPPORT_SUBJECT_MAX_LEN = 100
+SUPPORT_MESSAGE_MAX_LEN = 1000
+SUPPORT_OPEN = "open"
+SUPPORT_ANSWERED = "answered"
+SUPPORT_CLOSED = "closed"
+
 PROMO_CODE = "FIRST10"
 PROMO_DISCOUNT = 0.20
 
 LOYAL_ORDERS = 10
 LOYAL_DISCOUNT = 0.05
 
-
-
+# Категории товаров базара (только еда)
+CATEGORIES = (
+    "vegetables", "fruits", "greens", "berries", "exotics",
+    "spices", "meat", "dairy", "bakery", "sweets", "drinks", "frozen",
+)
+UNITS = ("kg", "units", "packs")

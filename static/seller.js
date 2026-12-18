@@ -1,164 +1,200 @@
-const units = {kg: "кг", unit: "шт", packs: "уп"};
-const statusNames = {new: "Принят", preparing: "Собирается", shipping: "В пути", received: "Получен"};
+// Кабинет продавца: статистика, заказы, предложения цены, товары.
+
+// Подпись кнопки для перехода к следующему статусу.
+const NEXT_ACTION = {new: "Начать сборку", preparing: "Отправить покупателю"};
 
 async function loadMyProducts() {
-    const response = await fetch("/api/seller/products");
-    const data = await response.json();
     const list = document.getElementById("my-products");
     const message = document.getElementById("message");
     list.textContent = "";
     message.textContent = "";
-    if(!response.ok) {
-        alert(data.detail);
-        location.href = "/static/products.html";
+
+    const response = await fetch("/api/seller/products");
+    const data = await response.json();
+
+    if (!response.ok) {
+        toast(data.detail, "error");
+        setTimeout(() => { location.href = "/static/login.html"; }, 1200);
         return;
-    } else if(data.length === 0 ) {
-        message.textContent = "У вас нет товара"; return;
     }
+
+    document.getElementById("stat-products").textContent = data.length;
+    if (data.length === 0) {
+        list.appendChild(emptyState("🧺", "У вас пока нет товаров. Добавьте первый ниже."));
+        return;
+    }
+
     for (const p of data) {
-        const li = document.createElement("li");
-        li.textContent = p.name + " - " + p.price + " тг/" + units[p.unit] + " осталось " + p.quantity + " " + units[p.unit];
+        const row = el("div", "row");
+        const icon = el("div", "row-icon", productIcon(p.name, p.category));
+        addPhoto(icon, p.name, p.category, 120);
+        row.appendChild(icon);
 
-        const btn = document.createElement("button");
-        btn.textContent = "Удалить";
-        btn.onclick = function () { deleteProduct(p.id)};
-        li.appendChild(btn);
+        const main = el("div", "row-main");
+        main.appendChild(el("div", "row-title", p.name));
+        const sub = el("div", "row-sub", money(p.price) + " / " + UNITS[p.unit] + " · осталось ");
+        const stock = el("span", p.quantity < 10 ? "stock-low" : "", p.quantity + " " + UNITS[p.unit]);
+        sub.appendChild(stock);
+        main.appendChild(sub);
+        row.appendChild(main);
 
-        const editBtn = document.createElement("button");
-        editBtn.textContent = "Изменить";
-        editBtn.onclick = function() { editProduct(p.id, p.price, p.quantity); };
-        li.appendChild(editBtn);
+        const side = el("div", "row-side");
+        const editBtn = el("button", "btn-ghost btn-small", "Изменить");
+        editBtn.onclick = () => editProduct(p);
+        const deleteBtn = el("button", "btn-danger btn-small", "Удалить");
+        deleteBtn.onclick = () => deleteProduct(p);
+        side.appendChild(editBtn);
+        side.appendChild(deleteBtn);
+        row.appendChild(side);
 
-        list.appendChild(li);
+        list.appendChild(row);
     }
 }
 
-loadMyProducts();
-
 async function addProduct() {
-    const name = document.getElementById("name").value;
-    const price = Number(document.getElementById("price").value);
-    const quantity = Number(document.getElementById("quantity").value);
-    const category = document.getElementById("category").value;
-    const unit = document.getElementById("unit").value;
+    const fields = ["name", "price", "quantity", "category", "unit"];
+    const value = (id) => document.getElementById(id).value;
 
     const response = await fetch("/api/seller/add", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({name: name, price: price, quantity: quantity, category: category, unit: unit})
-    });
-
-    const data = await response.json()
-    
-    if (response.ok) {
-        alert(data.message);
-        loadMyProducts();       
-    } else {
-        alert(data.detail);
-    }
-}
-
-document.getElementById("add-btn").onclick = addProduct;
-
-async function deleteProduct(id) {
-    const response = await fetch("/api/seller/products/" + id, {
-        method: "DELETE"
+        body: JSON.stringify({
+            name: value("name"),
+            price: Number(value("price")),
+            quantity: Number(value("quantity")),
+            category: value("category"),
+            unit: value("unit"),
+        })
     });
     const data = await response.json();
+
     if (!response.ok) {
-        alert(data.detail);
+        toast(data.detail, "error");
         return;
     }
+    toast("✅ " + data.message);
+    for (const id of ["name", "price", "quantity"]) document.getElementById(id).value = "";
     loadMyProducts();
 }
 
-async function editProduct(id, OldPrice, OldQuantity) {
-    const price = prompt("Новая цена: ", OldPrice);
-    if (price == null) return;
-    const quantity = prompt("Новое количество: ", OldQuantity);
-    if (quantity == null) return;
+async function deleteProduct(p) {
+    const answer = await openDialog("Удалить «" + p.name + "»?", [], "Удалить");
+    if (answer === null) return;
 
-    const response = await fetch("/api/seller/products/" + id, {
+    const response = await fetch("/api/seller/products/" + p.id, {method: "DELETE"});
+    const data = await response.json();
+    toast(response.ok ? data.message : data.detail, response.ok ? "ok" : "error");
+    loadMyProducts();
+}
+
+async function editProduct(p) {
+    const answer = await openDialog("Изменить «" + p.name + "»", [
+        {name: "price", label: "Цена за " + UNITS[p.unit], type: "number", value: p.price},
+        {name: "quantity", label: "Количество, " + UNITS[p.unit], type: "number", value: p.quantity},
+    ], "Сохранить");
+    if (answer === null) return;
+
+    const response = await fetch("/api/seller/products/" + p.id, {
         method: "PUT",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({price: Number(price), quantity: Number(quantity)})
+        body: JSON.stringify({price: Number(answer.price), quantity: Number(answer.quantity)})
     });
     const data = await response.json();
-    if (!response.ok) {
-        alert(data.detail);
-        return;
-    }
+    toast(response.ok ? data.message : data.detail, response.ok ? "ok" : "error");
     loadMyProducts();
 }
+
 async function loadSellerOrders() {
-    const response = await fetch("/api/seller/orders");
-    const data = await response.json();
     const list = document.getElementById("seller-orders");
     list.textContent = "";
+
+    const response = await fetch("/api/seller/orders");
+    const data = await response.json();
     if (!response.ok) return;
+
+    const waiting = data.filter((o) => o.status === "new" || o.status === "preparing");
+    document.getElementById("stat-orders").textContent = waiting.length;
+
     if (data.length === 0) {
-        list.textContent = "Пока никто ничего не заказал"
+        list.appendChild(emptyState("📦", "Пока никто ничего не заказал"));
         return;
     }
-    for (const o of data) {
-        const li = document.createElement("li");
-        li.textContent = "Заказ №" + o.order_id + " ("
-        + o.date.slice(0, 10) + "): " + o.buyer + " купил "
-        + o.name + " - " + o.quantity + " " + units[o.unit] + " x " 
-        + o.price + " тг - " + statusNames[o.status] + " ";
 
-        if (o.status === "new" || o.status === "preparing") {
-            const nextBtn = document.createElement("button");
-            nextBtn.textContent = "Дальше";
-            nextBtn.onclick = function () {
-                advanceStatus(o.item_id);
-            };
-            li.appendChild(nextBtn);
+    for (const o of data) {
+        const row = el("div", "row");
+        row.appendChild(el("div", "row-icon row-icon-num", "№" + o.order_id));
+
+        const main = el("div", "row-main");
+        main.appendChild(el("div", "row-title", o.name + " · " + o.quantity + " " + UNITS[o.unit]));
+        main.appendChild(el("div", "row-sub",
+            "Покупатель " + o.buyer + " · " + niceDate(o.date) + " · " + money(o.price * o.quantity)));
+        row.appendChild(main);
+
+        const side = el("div", "row-side");
+        const status = ORDER_STATUSES[o.status];
+        side.appendChild(el("span", "pill " + status.css, status.name));
+        if (NEXT_ACTION[o.status]) {
+            const nextBtn = el("button", "btn-small", NEXT_ACTION[o.status] + " →");
+            nextBtn.onclick = () => advanceStatus(o.item_id);
+            side.appendChild(nextBtn);
         }
-        list.appendChild(li);
+        row.appendChild(side);
+        list.appendChild(row);
     }
 }
 
 async function advanceStatus(itemId) {
-    const response = await fetch("/api/seller/orders/" + itemId + "/next",
-        {method: "PUT"});
+    const response = await fetch("/api/seller/orders/" + itemId + "/next", {method: "PUT"});
     const data = await response.json();
     if (!response.ok) {
-        alert(data.detail);
+        toast(data.detail, "error");
         return;
     }
+    toast("Статус: " + ORDER_STATUSES[data.status].name);
     loadSellerOrders();
 }
 
-loadSellerOrders();
-
 async function loadOffers() {
-    const response = await fetch("/api/seller/offers");
-    const data = await response.json();
     const list = document.getElementById("offers");
     list.textContent = "";
+
+    const response = await fetch("/api/seller/offers");
+    const data = await response.json();
     if (!response.ok) return;
+
+    const pending = data.filter((o) => o.status === "pending");
+    document.getElementById("stat-offers").textContent = pending.length;
+
     if (data.length === 0) {
-        list.textContent = "Предложений пока нет";
+        list.appendChild(emptyState("🤝", "Предложений цены пока нет"));
         return;
     }
+
     for (const o of data) {
-        const li = document.createElement("li");
-        li.textContent = o.buyer + " предлагает за " + o.name + ": " 
-        + o.offer_price + " тг вместо " + o.old_price + " тг - "
-        + o.status;
+        const row = el("div", "row");
+        row.appendChild(el("div", "row-icon", o.buyer[0].toUpperCase()));
+
+        const main = el("div", "row-main");
+        main.appendChild(el("div", "row-title", o.buyer + " хочет " + o.name));
+        main.appendChild(el("div", "row-sub",
+            "Предлагает " + money(o.offer_price) + " вместо " + money(o.old_price)));
+        row.appendChild(main);
+
+        const side = el("div", "row-side");
         if (o.status === "pending") {
-            const yes = document.createElement("button");
-            yes.textContent = "Принять";
-            yes.onclick = function () { answerOffer(o.id, "accepted"); };
-            li.appendChild(yes);
-            const no = document.createElement("button");
-            no.textContent = "Отклонить";
-            no.onclick = function () { answerOffer(o.id, "rejected")};
-            li.appendChild(no);
+            const yes = el("button", "btn-green btn-small", "Принять");
+            yes.onclick = () => answerOffer(o.id, "accepted");
+            const no = el("button", "btn-danger btn-small", "Отклонить");
+            no.onclick = () => answerOffer(o.id, "rejected");
+            side.appendChild(yes);
+            side.appendChild(no);
+        } else {
+            const status = OFFER_STATUSES[o.status] || {name: o.status, css: "pill-muted"};
+            side.appendChild(el("span", "pill " + status.css, status.name));
         }
-        list.appendChild(li);
-    }   
+        row.appendChild(side);
+        list.appendChild(row);
+    }
 }
 
 async function answerOffer(id, status) {
@@ -168,10 +204,11 @@ async function answerOffer(id, status) {
         body: JSON.stringify({status: status})
     });
     const data = await response.json();
-    if (!response.ok) {
-        alert(data.detail);
-        return;
-    }
+    toast(response.ok ? data.message : data.detail, response.ok ? "ok" : "error");
     loadOffers();
 }
+
+document.getElementById("add-btn").onclick = addProduct;
+loadMyProducts();
+loadSellerOrders();
 loadOffers();

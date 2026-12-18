@@ -1,3 +1,4 @@
+from app.core.constants import CATEGORIES, UNITS
 from app.core.errors import BadRequestError, NotFoundError
 from app.repositories import products_repo
 
@@ -16,6 +17,12 @@ def get_seller_products(seller_id: int) -> list[dict]:
 
 def add_product(seller_id: int, item) -> None:
     _check_price_and_quantity(item.price, item.quantity)
+    if not item.name.strip():
+        raise BadRequestError("Введите название товара")
+    if item.category not in CATEGORIES:
+        raise BadRequestError("Неизвестная категория")
+    if item.unit not in UNITS:
+        raise BadRequestError("Неизвестная единица измерения")
     products_repo.create(seller_id, item.name, item.price, item.quantity,
                          item.category, item.unit)
 

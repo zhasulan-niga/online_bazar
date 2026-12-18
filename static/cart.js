@@ -1,35 +1,63 @@
-const units = {kg: "кг", unit: "шт", packs: "уп"};
+// Корзина: товары, количество, промокод и оформление заказа.
 
 async function loadCart() {
+    const list = document.getElementById("cart");
+    const summary = document.getElementById("summary");
+    list.textContent = "";
+
     const response = await fetch("/api/cart");
     const data = await response.json();
-    const list = document.getElementById("cart");
-    const totalP = document.getElementById("total");
-
-    list.innerHTML = "";   // очищаем список перед перерисовкой
 
     if (!response.ok) {
-        totalP.textContent = data.detail;
+        summary.style.display = "none";
+        list.appendChild(emptyState("🔑", data.detail, "Войти", "/static/login.html"));
         return;
     }
 
     if (data.items.length === 0) {
-        totalP.textContent = "Корзина пуста";
+        summary.style.display = "none";
+        list.appendChild(emptyState("🛒", "В корзине пока пусто", "Перейти к товарам", "/static/products.html"));
         return;
     }
 
+    summary.style.display = "block";
     for (const item of data.items) {
-        const li = document.createElement("li");
-        li.textContent = item.name + " - " + item.quantity + " " + units[item.unit] + " x " + item.price + " тг ";
-
-        li.appendChild(makeButton("−", () => changeQuantity(item.id, item.quantity - 1)));
-        li.appendChild(makeButton("+", () => changeQuantity(item.id, item.quantity + 1)));
-        li.appendChild(makeButton("Убрать", () => removeItem(item.id)));
-
-        list.appendChild(li);
+        list.appendChild(cartRow(item));
     }
 
-    totalP.textContent = "Итого: " + data.total + " тг";
+    document.getElementById("count").textContent = data.items.length;
+    const total = document.getElementById("total");
+    total.textContent = "";
+    total.appendChild(el("span", "", "Итого"));
+    total.appendChild(el("span", "", money(data.total)));
+}
+
+function cartRow(item) {
+    const row = el("div", "row");
+    const icon = el("div", "row-icon", productIcon(item.name));
+    addPhoto(icon, item.name, null, 120);
+    row.appendChild(icon);
+
+    const main = el("div", "row-main");
+    main.appendChild(el("div", "row-title", item.name));
+    main.appendChild(el("div", "row-sub", money(item.price) + " / " + UNITS[item.unit]));
+    row.appendChild(main);
+
+    const side = el("div", "row-side");
+    const stepper = el("div", "stepper");
+    stepper.appendChild(makeButton("−", () => changeQuantity(item.id, item.quantity - 1)));
+    stepper.appendChild(el("span", "", item.quantity));
+    stepper.appendChild(makeButton("+", () => changeQuantity(item.id, item.quantity + 1)));
+    side.appendChild(stepper);
+    side.appendChild(el("div", "row-price", money(item.price * item.quantity)));
+
+    const remove = makeButton("✕", () => removeItem(item.id));
+    remove.className = "icon-btn";
+    remove.title = "Убрать";
+    side.appendChild(remove);
+
+    row.appendChild(side);
+    return row;
 }
 
 function makeButton(text, onClick) {
@@ -45,50 +73,54 @@ async function changeQuantity(productId, quantity) {
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({quantity: quantity}),
     });
-
     if (!response.ok) {
         const data = await response.json();
-        alert(data.detail);
+        toast(data.detail, "error");
     }
-
     loadCart();
+    updateCartBadge();
 }
 
 async function removeItem(productId) {
     const response = await fetch("/api/cart/" + productId, {method: "DELETE"});
-
     if (!response.ok) {
         const data = await response.json();
-        alert(data.detail);
+        toast(data.detail, "error");
     }
-
     loadCart();
+    updateCartBadge();
 }
 
-async function makeOrder() {    
+async function makeOrder() {
+    const button = document.getElementById("order-btn");
     const promo = document.getElementById("promo").value;
+    button.disabled = true;
+
     const response = await fetch("/api/order", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({promo_code: promo})
     });
     const data = await response.json();
+    button.disabled = false;
 
-    if (response.ok) {
-        alert(data.message);
-    } else {
-        alert(data.detail);
+    if (!response.ok) {
+        toast(data.detail, "error");
+        return;
     }
-
-    loadCart();
-    loadPromo();
+    toast("✅ " + data.message);
+    document.getElementById("promo").value = "";
+    updateCartBadge();
+    setTimeout(() => { location.href = "/static/orders.html"; }, 1800);
 }
 
+// Промокод для первого заказа и отметка постоянного клиента.
 async function loadPromo() {
     const response = await fetch("/api/orders/status");
     if (!response.ok) return;
     const data = await response.json();
     document.getElementById("promo-block").style.display = data.promo_available ? "block" : "none";
+    document.getElementById("loyal-note").style.display = data.loyal ? "block" : "none";
 }
 
 document.getElementById("order-btn").onclick = makeOrder;

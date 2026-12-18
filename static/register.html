@@ -1,32 +1,58 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Регистрация</title>
-        <link rel="stylesheet" href="/static/style.css">
-    </head>
-    <body>
-        <header class="topbar">
-            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
-        </header>
-
-        <main class="container">
-            <div class="auth">
-                <h1>Регистрация</h1>
-                <input id="username" placeholder="Логин (5–25 символов)">
-                <input id="password" type="password" placeholder="Пароль (8–25 символов)">
-                <select id="role">
-                    <option value="buyer">Покупатель</option>
-                    <option value="seller">Продавец</option>
-                </select>
-                <input id="first_name" placeholder="Имя">
-                <input id="last_name" placeholder="Фамилия">
-                <button id="register-btn">Зарегистрироваться</button>
-                <p>Уже есть аккаунт? <a href="/static/login.html">Войти</a></p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { if (localStorage.getItem("bazar-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+    <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=2">
+    <title>Регистрация · Online Bazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/style.css?v=24">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><img class="brand-logo" src="/static/img/favicon.svg?v=2" alt=""><span class="brand-text"><span class="brand-small">ONLINE</span>BAZAR</span></a>
+        <nav class="nav" data-active=""></nav>
+    </header>
+    <main class="auth-page">
+        <div class="auth-promo" data-photo="Vegetable" data-size="900">
+            <div class="big"></div>
+            <h2>Добро пожаловать на базар</h2>
+            <p>Покупайте свежее или продавайте свой урожай. Первый заказ со скидкой 20%.</p>
+        </div>
+        <div class="auth">
+            <h1>Регистрация</h1>
+            <p class="subtitle">Создайте аккаунт за минуту</p>
+            <div class="form-grid">
+                <label class="field-label">Имя
+                    <input id="first_name" placeholder="Имя">
+                </label>
+                <label class="field-label">Фамилия
+                    <input id="last_name" placeholder="Фамилия">
+                </label>
             </div>
-        </main>
-
-        <script src="/static/register.js"></script>
-    </body>
+            <label class="field-label">Логин
+                <input id="username" autocomplete="username" placeholder="От 5 до 25 символов">
+            </label>
+            <p class="hint">5–25 символов</p>
+            <label class="field-label">Пароль
+                <input id="password" type="password" autocomplete="new-password" placeholder="От 8 до 25 символов">
+            </label>
+            <p class="hint">8–25 символов</p>
+            <label class="field-label">Я хочу
+                <select id="role">
+                    <option value="buyer">🛒 Покупать</option>
+                    <option value="seller">🧺 Продавать</option>
+                </select>
+            </label>
+            <button class="btn" id="register-btn">Создать аккаунт</button>
+            <p class="switch">Уже есть аккаунт? <a href="/static/login.html">Войти</a></p>
+        </div>
+    </main>
+    <script src="/static/common.js?v=23"></script>
+    <script src="/static/register.js?v=13"></script>
+    <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+</body>
 </html>

@@ -1,27 +1,42 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Вход</title>
-        <link rel="stylesheet" href="/static/style.css">
-    </head>
-    <body>
-        <header class="topbar">
-            <a class="brand" href="/"><span class="brand-small">ONLINE</span>BAZAR</a>
-        </header>
-
-        <main class="container">
-            <div class="auth">
-                <h1>Вход</h1>
-                <input id="username" placeholder="Логин">
-                <input id="password" type="password" placeholder="Пароль">
-                <button id="login-btn">Войти</button>
-                <p>Нет аккаунта? <a href="/static/register.html">Регистрация</a></p>
-                <p><a href="/static/products.html">Смотреть товары без входа</a></p>
-            </div>
-        </main>
-
-        <script src="/static/login.js"></script>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { if (localStorage.getItem("bazar-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+    <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=2">
+    <title>Вход · Online Bazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/style.css?v=24">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><img class="brand-logo" src="/static/img/favicon.svg?v=2" alt=""><span class="brand-text"><span class="brand-small">ONLINE</span>BAZAR</span></a>
+        <nav class="nav" data-active=""></nav>
+    </header>
+    <main class="auth-page">
+        <div class="auth-promo" data-photo="Fruit" data-size="900">
+            <div class="big"></div>
+            <h2>С возвращением!</h2>
+            <p>Свежие фрукты и овощи уже ждут вас на базаре.</p>
+        </div>
+        <div class="auth">
+            <h1>Вход</h1>
+            <p class="subtitle">Войдите, чтобы делать заказы и торговаться</p>
+            <label class="field-label">Логин
+                <input id="username" autocomplete="username" placeholder="Ваш логин">
+            </label>
+            <label class="field-label">Пароль
+                <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+            </label>
+            <button class="btn" id="login-btn">Войти</button>
+            <p class="switch">Нет аккаунта? <a href="/static/register.html">Зарегистрироваться</a></p>
+        </div>
+    </main>
+    <script src="/static/common.js?v=23"></script>
+    <script src="/static/login.js?v=13"></script>
+    <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+</body>
 </html>

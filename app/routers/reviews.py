@@ -13,3 +13,8 @@ def get_reviews():
 def add_reviews(item: ReviewIn, user=Depends(require_user)):
     review_service.add_review(user[0], item.text)
     return {"message": "Спасибо за отзыв"}
+
+@router.delete("/api/reviews/{review_id}")
+def delete_review(review_id: int, user=Depends(require_user)):
+    review_service.delete_review(review_id, user[0], user[2])
+    return {"message": "Отзыв удалён"}

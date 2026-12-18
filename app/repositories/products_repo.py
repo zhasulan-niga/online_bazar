@@ -61,7 +61,7 @@ def update_price_quantity(product_id: int, seller_id: int, price: float, quantit
     updated = cur.rowcount
     conn.commit()
     conn.close()
-    return updated == 0
+    return updated > 0
 
 def get_catalog() -> list[dict]:
     """Все активные товары с местом по цене внутри категории (RANK)."""
